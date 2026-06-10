@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Practical Architecture Course</title>
+  <title>Strategic Programming Course</title>
   <style>
     :root {
       --ink: #162033;
@@ -165,16 +165,16 @@
   <main>
     <header>
       <div class="eyebrow">Learning Dashboard</div>
-      <h1>Practical Architecture for AI-Augmented Applications</h1>
-      <p>A one-year course for building architectural judgment in real small-to-medium codebases: boundaries, contracts, state, failure modes, evolution, and agent-legible docs.</p>
+      <h1>Strategic Programming for AI-Augmented Development</h1>
+      <p>A one-year course for building senior judgment in an AI-assisted era: planning, QA strategy, codebase design, boundaries, contracts, failure modes, review, and agent orchestration.</p>
     </header>
 
     <section class="continue" aria-labelledby="continue-title">
       <div>
         <h2 id="continue-title">Continue Here</h2>
-        <p>Next lesson: draw a repo map before reading deeply. This is the base move for understanding unfamiliar systems.</p>
+        <p>Next lesson: use the strategic programming loop. This is the base move for turning a vague task into a scoped change with explicit proof before implementation.</p>
       </div>
-      <a class="primary-link" href="lessons/0002-draw-a-repo-map.html">Open Lesson 0002</a>
+      <a class="primary-link" href="lessons/0003-strategic-programming-loop.html">Open Lesson 0003</a>
       <div class="secondary-row" aria-label="Course documents">
         <a href="PROGRAM.md">Program</a>
         <a href="MISSION.md">Mission</a>
@@ -191,89 +191,105 @@
         <p>Use one repo with many clean checkouts for parallel review, experiments, hotfixes, and agent task isolation.</p>
         <a href="reference/0001-git-worktree-field-guide.html">Reference sheet</a>
       </article>
-      <article class="lesson current">
-        <span class="status">Current</span>
+      <article class="lesson">
+        <span class="status done">Available</span>
         <h3><a href="lessons/0002-draw-a-repo-map.html">0002: Draw a Repo Map</a></h3>
         <p>Identify purpose, runtime pieces, entrypoints, one flow, state, and unknowns in about 20 minutes.</p>
         <a href="reference/0002-repo-map-template.html">Reference template</a>
+      </article>
+      <article class="lesson current">
+        <span class="status">Current</span>
+        <h3><a href="lessons/0003-strategic-programming-loop.html">0003: Strategic Programming Loop</a></h3>
+        <p>Frame the outcome, map touched system parts, choose the main pressure, define proof, and delegate safely.</p>
+        <a href="reference/0003-strategic-programming-loop.html">Reference sheet</a>
       </article>
     </div>
 
     <h2>Roadmap</h2>
     <div class="grid">
       <section class="phase">
+        <h3>Phase 0: Strategic Loop</h3>
+        <p>Turn vague work into bounded changes with explicit risks and proof.</p>
+        <ul>
+          <li><strong>0003</strong>: Strategic programming loop</li>
+          <li><strong>0004</strong>: Tracer-bullet slice</li>
+          <li><strong>0005</strong>: Acceptance checks for agents</li>
+          <li><strong>0006</strong>: Delegate, inspect, or do yourself</li>
+        </ul>
+      </section>
+      <section class="phase">
         <h3>Phase 1: See the Shape</h3>
         <p>Explain what the main parts are, what owns what, and how work flows.</p>
         <ul>
           <li><strong>0002</strong>: Draw a repo map</li>
-          <li><strong>0003</strong>: Identify runtime components</li>
-          <li><strong>0004</strong>: Trace one user action</li>
-          <li><strong>0005</strong>: Component, module, process, service, adapter</li>
+          <li><strong>0007</strong>: Identify runtime components</li>
+          <li><strong>0008</strong>: Trace one user action</li>
+          <li><strong>0009</strong>: Component, module, process, service, adapter</li>
         </ul>
       </section>
       <section class="phase">
         <h3>Phase 2: Boundaries</h3>
         <p>Spot useful and harmful splits, dependency direction, and feature tearing.</p>
         <ul>
-          <li><strong>0006</strong>: Find module boundaries</li>
-          <li><strong>0007</strong>: Spot dependency direction</li>
-          <li><strong>0008</strong>: Boundary smells</li>
-          <li><strong>0009</strong>: Place a new feature</li>
+          <li><strong>0010</strong>: Find module boundaries</li>
+          <li><strong>0011</strong>: Spot dependency direction</li>
+          <li><strong>0012</strong>: Boundary smells</li>
+          <li><strong>0013</strong>: Place a new feature</li>
         </ul>
       </section>
       <section class="phase">
         <h3>Phase 3: Contracts</h3>
         <p>Treat APIs, schemas, files, events, generated artifacts, and agent handoffs as contracts.</p>
         <ul>
-          <li><strong>0010</strong>: Contract inventory</li>
-          <li><strong>0011</strong>: Stable vs unstable fields</li>
-          <li><strong>0012</strong>: Versioning and migration</li>
-          <li><strong>0013</strong>: Schemas as docs</li>
+          <li><strong>0014</strong>: Contract inventory</li>
+          <li><strong>0015</strong>: Stable vs unstable fields</li>
+          <li><strong>0016</strong>: Versioning and migration</li>
+          <li><strong>0017</strong>: Schemas as docs</li>
         </ul>
       </section>
       <section class="phase">
         <h3>Phase 4: State and Failure</h3>
         <p>Know where state lives, when async helps, and what breaks halfway.</p>
         <ul>
-          <li><strong>0014</strong>: State inventory</li>
-          <li><strong>0015</strong>: Sync first</li>
-          <li><strong>0016</strong>: Queues and workers</li>
-          <li><strong>0017</strong>: Retries and idempotency</li>
-          <li><strong>0018</strong>: Timeouts and backpressure</li>
+          <li><strong>0018</strong>: State inventory</li>
+          <li><strong>0019</strong>: Sync first</li>
+          <li><strong>0020</strong>: Queues and workers</li>
+          <li><strong>0021</strong>: Retries and idempotency</li>
+          <li><strong>0022</strong>: Timeouts and backpressure</li>
         </ul>
       </section>
       <section class="phase">
         <h3>Phase 5: Evolution</h3>
         <p>Plan real changes without rewriting everything or creating rot.</p>
         <ul>
-          <li><strong>0019</strong>: Small vertical slices</li>
-          <li><strong>0020</strong>: Strangler-style replacement</li>
-          <li><strong>0021</strong>: Feature flags</li>
-          <li><strong>0022</strong>: Testability as signal</li>
-          <li><strong>0023</strong>: Observability</li>
+          <li><strong>0023</strong>: Small vertical slices</li>
+          <li><strong>0024</strong>: Strangler-style replacement</li>
+          <li><strong>0025</strong>: Feature flags</li>
+          <li><strong>0026</strong>: Testability as signal</li>
+          <li><strong>0027</strong>: Observability</li>
         </ul>
       </section>
       <section class="phase">
         <h3>Phase 6: AI-Legible Repos</h3>
         <p>Write code and docs so fresh agents can extend the system without inventing context.</p>
         <ul>
-          <li><strong>0024</strong>: How agents read repos</li>
-          <li><strong>0025</strong>: Useful AGENTS.md or CLAUDE.md</li>
-          <li><strong>0026</strong>: Module docs</li>
-          <li><strong>0027</strong>: Runbooks</li>
-          <li><strong>0028</strong>: Cold-test a handoff</li>
-          <li><strong>0029</strong>: Critique an agent plan</li>
+          <li><strong>0028</strong>: How agents read repos</li>
+          <li><strong>0029</strong>: Useful AGENTS.md or CLAUDE.md</li>
+          <li><strong>0030</strong>: Module docs</li>
+          <li><strong>0031</strong>: Runbooks</li>
+          <li><strong>0032</strong>: Cold-test a handoff</li>
+          <li><strong>0033</strong>: Critique an agent plan</li>
         </ul>
       </section>
       <section class="phase">
         <h3>Phase 7: Distributed Vocabulary</h3>
         <p>Learn just enough scaling and failure vocabulary to follow senior tradeoff discussions.</p>
         <ul>
-          <li><strong>0030</strong>: Caching</li>
-          <li><strong>0031</strong>: Replication</li>
-          <li><strong>0032</strong>: Sharding</li>
-          <li><strong>0033</strong>: CAP and consistency</li>
-          <li><strong>0034</strong>: Common app-scale patterns</li>
+          <li><strong>0034</strong>: Caching</li>
+          <li><strong>0035</strong>: Replication</li>
+          <li><strong>0036</strong>: Sharding</li>
+          <li><strong>0037</strong>: CAP and consistency</li>
+          <li><strong>0038</strong>: Common app-scale patterns</li>
         </ul>
       </section>
     </div>
@@ -288,10 +304,14 @@
         <h3><a href="learning-records/0002-git-worktrees-understood.md">0002: Git Worktrees Understood</a></h3>
         <p>Worktrees are understood as workspace boundaries for parallel work and agent isolation.</p>
       </article>
+      <article class="card">
+        <h3><a href="learning-records/0003-mission-shift-to-strategic-programming.md">0003: Strategic Programming Mission</a></h3>
+        <p>The course now centers on strategic programming skills in the AI era: planning, QA, design, review, and agent orchestration.</p>
+      </article>
     </div>
 
     <footer>
-      Bookmark this page: <code>/Users/dmitridmitriev/personal/learning/index.html</code>
+      Bookmark this page: <code>/Users/dmitridmitriev/personal/pro-learning/index.html</code>
     </footer>
   </main>
 </body>

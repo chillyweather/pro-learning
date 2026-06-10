@@ -1,4 +1,4 @@
-# Practical Architecture for AI-Augmented Applications Resources
+# Strategic Programming for AI-Augmented Development Resources
 
 ## Knowledge
 
@@ -14,6 +14,12 @@
   Short piece on why application boundaries are social and organizational as much as technical. Use for: lessons about drawing useful boundaries in real codebases.
 - [Article: Microservice Trade-Offs — Martin Fowler](https://www.martinfowler.com/articles/microservice-trade-offs.html)
   Explains tradeoffs around service boundaries and modularity. Use for: resisting premature distribution while still learning strong boundaries.
+- [Article: Design Stamina Hypothesis — Martin Fowler](https://martinfowler.com/bliki/DesignStaminaHypothesis.html)
+  Explains why design effort can preserve delivery speed over time. Use for: deciding when quality work is strategic rather than decorative.
+- [Article: YAGNI — Martin Fowler](https://martinfowler.com/bliki/Yagni.html)
+  Practical argument against building presumptive future capability. Use for: scope control, avoiding speculative abstractions, and deciding what to defer.
+- [Capability: Test Automation — DORA](https://dora.dev/capabilities/test-automation/)
+  Research-backed delivery guidance on fast feedback, automated tests, developer ownership, and test-suite curation. Use for: QA strategy and "done means" definitions.
 - [Guide: Reliable Web App Pattern — Microsoft Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/reliable-web-app/dotnet/plan-implementation)
   Practical reliability guidance for real web applications. Use for: retry, circuit breaker, cache-aside, monitoring, and cloud replatforming tradeoffs.
 - [Book chapter: Monitoring Distributed Systems — Google SRE](https://sre.google/sre-book/monitoring-distributed-systems/)
@@ -28,5 +34,5 @@
 
 ## Gaps
 
-- Add stronger resources for contracts, schema evolution, async job design, and AI-legible codebases.
+- Add stronger resources for strategic planning, code review judgment, contracts, schema evolution, async job design, and AI-legible codebases.
 - Add communities or practitioner spaces only if Dima wants outside feedback later.

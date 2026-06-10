@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strategic Programming Loop</title>
+  <style>
+    :root { --ink:#172033; --muted:#5d6678; --line:#d9dee8; --paper:#fbfaf7; --panel:#fff; --accent:#0f766e; --warm:#8a4b17; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); line-height:1.5; }
+    main { max-width:960px; margin:0 auto; padding:40px 24px 56px; }
+    h1 { margin:0; font-size:34px; line-height:1.1; letter-spacing:0; }
+    h2 { margin:28px 0 0; font-size:19px; line-height:1.1; letter-spacing:0; }
+    p { margin:10px 0 0; color:var(--muted); }
+    section { margin-top:18px; padding:18px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; background:#fff; }
+    th, td { border:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+    th { background:#f4f6f8; }
+    code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre { white-space:pre-wrap; background:#f4f6f8; border:1px solid var(--line); border-radius:8px; padding:12px; }
+    .tag { color:var(--accent); font-weight:800; text-transform:uppercase; font-size:13px; }
+    .rule { border-color:#d8b48a; background:#fff8f1; }
+    @media print { body{background:#fff;} main{padding:0;} section{break-inside:avoid;} }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">Reference</div>
+    <h1>The Strategic Programming Loop</h1>
+    <p>Use this before asking an AI agent, teammate, or yourself to implement a non-trivial change.</p>
+
+    <section class="rule">
+      <h2>The Rule</h2>
+      <p>Do not start with code. Start by choosing the feedback loop that will prove the change is right.</p>
+    </section>
+
+    <section>
+      <h2>1. Frame</h2>
+      <table>
+        <thead><tr><th>Question</th><th>Answer before coding</th></tr></thead>
+        <tbody>
+          <tr><td>What outcome changes?</td><td>User behavior, operator workflow, correctness, speed, reliability, cost, maintainability.</td></tr>
+          <tr><td>What is the smallest useful slice?</td><td>A vertical path that proves value without building the imagined final system.</td></tr>
+          <tr><td>What is explicitly out of scope?</td><td>Future capability, polish, migration, optimization, abstraction, alternate clients.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Map</h2>
+      <pre><code>Current path:
+Entrypoint:
+State touched:
+Contracts touched:
+Tests or observability that already exist:
+Unknowns:</code></pre>
+    </section>
+
+    <section>
+      <h2>3. Choose Pressure</h2>
+      <table>
+        <thead><tr><th>Pressure</th><th>Senior move</th></tr></thead>
+        <tbody>
+          <tr><td>Unclear product value</td><td>Prototype, spike, or manual workflow before architecture.</td></tr>
+          <tr><td>Unclear code shape</td><td>Repo map and one traced flow before implementation.</td></tr>
+          <tr><td>High regression risk</td><td>Contract test, characterization test, or golden path test first.</td></tr>
+          <tr><td>High operational risk</td><td>Failure-mode table, logs, metrics, feature flag, rollback path.</td></tr>
+          <tr><td>Agent likely to drift</td><td>Constrain files, invariants, acceptance checks, and review rubric.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Verify</h2>
+      <pre><code>Done means:
+- behavior:
+- compatibility:
+- tests:
+- manual QA:
+- observability:
+- rollback:
+- docs or agent notes:</code></pre>
+    </section>
+  </main>
+</body>
+</html>
