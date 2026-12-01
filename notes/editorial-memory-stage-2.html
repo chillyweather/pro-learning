@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Editorial Memory Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column, about 68 characters wide; tables and code scroll inside their own boxes. */
+:root {
+  --bg: #f5f6f9;
+  --panel: #ffffff;
+  --ink: #1b2233;
+  --muted: #5a6478;
+  --line: #d9dde7;
+  --accent: #2b5fb8;
+  --accent-soft: #e6edf9;
+  --good: #1f7a4d;
+  --bad: #b3402e;
+  --code-bg: #eef0f5;
+  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151d; --panel: #1a1e29; --ink: #e4e7ef; --muted: #9aa3b5; --line: #2c3243;
+    --accent: #8fb4f2; --accent-soft: #1f2a40; --good: #6fcf9a; --bad: #f09584; --code-bg: #212635;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151d; --panel: #1a1e29; --ink: #e4e7ef; --muted: #9aa3b5; --line: #2c3243;
+  --accent: #8fb4f2; --accent-soft: #1f2a40; --good: #6fcf9a; --bad: #f09584; --code-bg: #212635;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.45rem; font-weight: 600; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.9rem; }
+p, ul, ol { margin: 0.8rem 0 0; }
+ul, ol { padding-left: 1.3rem; }
+li + li { margin-top: 0.3rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lede { color: var(--muted); margin-top: 0.6rem; }
+.eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+nav.toc { margin-top: 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1.1rem; }
+nav.toc ol { margin: 0; columns: 2; column-gap: 2rem; font-size: 0.95rem; }
+@media (max-width: 520px) { nav.toc ol { columns: 1; } body { font-size: 16px; } h1 { font-size: 1.65rem; } }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.08em 0.3em; border-radius: 4px; }
+pre { margin: 1rem 0 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.tw { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.rule { margin-top: 1rem; background: var(--accent-soft); border-radius: 8px; padding: 0.8rem 1rem; }
+.rule p:first-child { margin-top: 0; }
+.formula { margin-top: 1rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.92rem; }
+.frac { display: inline-flex; flex-direction: column; text-align: center; }
+.frac span:first-child { border-bottom: 1.5px solid var(--ink); padding: 0 0.4rem 0.15rem; }
+.frac span:last-child { padding: 0.15rem 0.4rem 0; }
+.yes { color: var(--good); font-weight: 600; }
+.no { color: var(--bad); font-weight: 600; }
+details { margin-top: 0.7rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.65rem 0.9rem; }
+summary { cursor: pointer; font-weight: 500; }
+details p { color: var(--muted); }
+.oneliners li { margin-top: 0.45rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Editorial memory · Stage 2 of 12 · 1 December 2026</p>
+  <h1>Notes up to the middle of Stage 2</h1>
+  <p class="lede">Evening reading before the Anki cards exist. All books, ids and notes on this page are invented.</p>
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#picture">The big picture</a></li>
+      <li><a href="#before">Before Stage 2</a></li>
+      <li><a href="#stage2">Stage 2 in one paragraph</a></li>
+      <li><a href="#concepts">The core concepts</a></li>
+      <li><a href="#why-first">Why the exam comes first</a></li>
+      <li><a href="#questions">Writing the questions</a></li>
+      <li><a href="#code">The code</a></li>
+      <li><a href="#status">Where Stage 2 stands</a></li>
+      <li><a href="#oneliners">One-line summaries</a></li>
+      <li><a href="#selfcheck">Check yourself</a></li>
+    </ol>
+  </nav>
+</header>
+
+<h2 id="picture">1. The big picture</h2>
+
+<h3>What is being built</h3>
+<p>A tool that answers one question for a new nonfiction book:</p>
+<div class="rule"><p><strong>"Have we reviewed books like this before, and what mattered in those decisions?"</strong></p></div>
+<p>The publisher has about 2,500 past decisions. Each one has a book (title, authors, description) and a verdict from the editor, sometimes with a note saying why. When a new book arrives, the tool should find the most similar past cases and show what was decided about them and why.</p>
+<p>Then AutoScout, the system that proposes new books, will call this tool for every new candidate.</p>
+
+<h3>The general shape of such a system</h3>
+<p>This kind of system is called <strong>RAG</strong>, short for retrieval-augmented generation. It has two halves:</p>
+<pre><code>new book ──► RETRIEVER ──► top 5 similar past cases ──► MODEL ──► advice with citations
+              (search)                                   (writes)</code></pre>
+<div class="tw"><table>
+<tr><th>Part</th><th>Job</th><th>Analogy</th></tr>
+<tr><td>Retriever</td><td>Finds the past cases most similar to the new book</td><td>A librarian who brings five folders</td></tr>
+<tr><td>Model</td><td>Reads those cases and writes a short comparison</td><td>A colleague who reads the folders and summarises</td></tr>
+</table></div>
+<p>If the retriever brings the wrong folders, the model cannot write good advice, however clever it is. That is why most of the early work is about the retriever, and about <strong>measuring</strong> the retriever.</p>
+
+<h3>The order of stages</h3>
+<div class="tw"><table>
+<tr><th>Stage</th><th>What</th><th>Status</th></tr>
+<tr><td>0</td><td>Project setup, first LangSmith trace</td><td class="yes">done</td></tr>
+<tr><td>1</td><td>The loader: turn each past decision into a <code>Document</code></td><td class="yes">done</td></tr>
+<tr><td><strong>2</strong></td><td><strong>The exam: benchmark questions, metrics, LangSmith dataset</strong></td><td><strong>in progress</strong></td></tr>
+<tr><td>3</td><td>First retriever: keyword search (BM25), first experiment</td><td>next</td></tr>
+<tr><td>4</td><td>Second retriever: search by meaning (embeddings)</td><td></td></tr>
+<tr><td>5</td><td>Combining both, reranking</td><td></td></tr>
+<tr><td>6</td><td>The model writes the advice with citations</td><td></td></tr>
+<tr><td>7</td><td>Judging the advice: human labels, automatic judges</td><td></td></tr>
+<tr><td>8–10</td><td>Agents, deployment, monitoring (mostly for the exam)</td><td></td></tr>
+<tr><td>11</td><td>Checking whether the tool predicts the editor's decisions</td><td></td></tr>
+<tr><td>12</td><td>Final report, practice exam, exam</td><td></td></tr>
+</table></div>
+<p>Each stage rests on the ones before it. Stage 2 comes before any search exists, for a reason explained in <a href="#why-first">section 5</a>.</p>
+
+<h2 id="before">2. What was done before Stage 2</h2>
+
+<h3>Stage 0: tracing</h3>
+<p>LangSmith is a website that records what your program did, so you can inspect it afterwards.</p>
+<div class="tw"><table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td><strong>Run</strong></td><td>A record of one step: one function call or one model call, with its input and output.</td></tr>
+<tr><td><strong>Trace</strong></td><td>All the runs that belong to one top-level call, arranged as a tree. One request to your program = one trace.</td></tr>
+<tr><td><strong>Project</strong></td><td>A folder in LangSmith that collects traces.</td></tr>
+</table></div>
+<p><code>scripts/first_trace.py</code> sent the first trace.</p>
+
+<h3>Stage 1: the loader</h3>
+<p>LangChain represents any piece of searchable text as a <strong><code>Document</code></strong>, which has two parts:</p>
+<div class="tw"><table>
+<tr><th>Part</th><th>What goes in</th><th>Who uses it</th></tr>
+<tr><td><code>page_content</code></td><td>The text that will be searched: title, authors, description, decision, note</td><td>The retriever</td></tr>
+<tr><td><code>metadata</code></td><td>Facts kept alongside the text, not searched: <code>candidate_id</code>, <code>aliases</code>, <code>editor_status</code>, <code>decision_date</code>, <code>note_type</code></td><td>Your code, for filtering and for showing results</td></tr>
+</table></div>
+<p><code>DecisionLoader</code> in <code>src/editorial_memory/loader.py</code> reads <code>decisions.jsonl</code> and produces one <code>Document</code> per decided book.</p>
+<p>The most important metadata field for Stage 2 is <strong><code>candidate_id</code></strong>: a unique name for each past case. Every search result and every answer key is written as a list of these ids.</p>
+<p>Three difficulties of this corpus, found in Stage 1:</p>
+<ol>
+  <li>Many notes are empty.</li>
+  <li>About 91% of decisions are rejections.</li>
+  <li>Some reasons are stale: they applied once and may not apply now.</li>
+</ol>
+
+<h2 id="stage2">3. Stage 2 in one paragraph</h2>
+<p>Before building any search, you write an <strong>exam</strong> for it: about 40 questions, each with the correct answers written down by you. You also write the <strong>marking rules</strong>: two functions that turn "what the search returned" plus "the correct answers" into a score. Later, every search you build sits this same exam, so their scores can be compared honestly.</p>
+<pre><code>   questions.jsonl                  retriever (later)
+  ┌──────────────────┐            ┌──────────────────┐
+  │ query            │──────────► │ ranked list      │
+  │ relevant_ids ────┼──┐         └────────┬─────────┘
+  └──────────────────┘  │                  │
+                        ▼                  ▼
+                  ┌─────────────────────────────┐
+                  │ recall_at_k, reciprocal_rank│ ──► one number per question
+                  └─────────────────────────────┘
+                               │
+                               ▼
+                         mean_score ──► one number for the whole exam</code></pre>
+
+<h2 id="concepts">4. The core concepts</h2>
+
+<h3>4.1 The two inputs of every metric</h3>
+<div class="tw"><table>
+<tr><th>Object</th><th>What it is</th><th>Who produces it</th><th>Python type</th></tr>
+<tr><td><strong>Ranked list</strong></td><td>The ids the retriever returned, best first</td><td>The retriever</td><td><code>list[str]</code> (order matters)</td></tr>
+<tr><td><strong>Relevant set</strong></td><td>The ids that <em>should</em> come back</td><td>A person, by hand</td><td><code>set[str]</code> (order does not matter)</td></tr>
+</table></div>
+<p><strong>Example.</strong> New book: <em>Salt and Empire</em>, a narrative history of the medieval salt trade. The retriever returns:</p>
+<div class="tw"><table>
+<tr><th>Rank</th><th>Id</th><th>Past case</th><th>Score</th></tr>
+<tr><td>1</td><td><code>c07</code></td><td><em>Salt: A Cook's Handbook</em>, recipes</td><td>0.93</td></tr>
+<tr><td>2</td><td><code>c02</code></td><td><em>The Pepper Routes</em>, history of the spice trade</td><td>0.81</td></tr>
+<tr><td>3</td><td><code>c11</code></td><td><em>Minerals of the Alps</em>, field guide</td><td>0.64</td></tr>
+<tr><td>4</td><td><code>c05</code></td><td><em>Low-Sodium Living</em>, diet book</td><td>0.60</td></tr>
+<tr><td>5</td><td><code>c09</code></td><td><em>Empire of Tea Bags</em>, company memoir</td><td>0.55</td></tr>
+</table></div>
+<p>A person, reading the corpus, decides the relevant set is <code>{"c02", "c15"}</code>: two trade histories. <code>c15</code>, <em>The Amber Road</em>, was not returned.</p>
+<div class="tw"><table>
+<tr><th>Id</th><th>Returned?</th><th>Relevant?</th><th>Verdict</th></tr>
+<tr><td><code>c07</code></td><td>yes, rank 1</td><td>no</td><td>wrong result</td></tr>
+<tr><td><code>c02</code></td><td>yes, rank 2</td><td>yes</td><td class="yes">correct result</td></tr>
+<tr><td><code>c15</code></td><td>no</td><td>yes</td><td class="no">missed</td></tr>
+<tr><td>others</td><td>yes</td><td>no</td><td>wrong results</td></tr>
+</table></div>
+<div class="rule">
+  <p><strong>Rule.</strong> A result is correct only if it is in both the ranked list and the relevant set.</p>
+  <p>The score (0.93) is the retriever's opinion of itself. It is never evidence that a result is right. The cookbook scored highest because it shares the word "salt".</p>
+</div>
+
+<h3>4.2 Recall@k</h3>
+<p><strong>Plain meaning:</strong> of the cases that should come back, what share made it into the top <em>k</em>?</p>
+<div class="formula">recall@k = <span class="frac"><span>relevant ids found in the top k</span><span>number of relevant ids</span></span></div>
+<p><strong>Why the top k:</strong> later, only the top 5 cases are put into the model's prompt. A relevant case at rank 6 never reaches the model, so for practical purposes it was not found.</p>
+<p><strong>Procedure:</strong></p>
+<ol>
+  <li>Cut the ranked list to its first <em>k</em> ids.</li>
+  <li>Count how many of those are in the relevant set.</li>
+  <li>Divide by the size of the relevant set.</li>
+</ol>
+<div class="tw"><table>
+<tr><th>Ranked list</th><th>Relevant set</th><th>k</th><th>Top k</th><th>Found</th><th>Recall@k</th></tr>
+<tr><td><code>c07 c02 c11 c05 c09</code></td><td><code>{c02, c15}</code></td><td>5</td><td>all five</td><td><code>c02</code></td><td>1/2</td></tr>
+<tr><td><code>c07 c02 c11 c05 c09</code></td><td><code>{c02, c15}</code></td><td>1</td><td><code>c07</code></td><td>none</td><td>0/2</td></tr>
+<tr><td><code>a1 b2 c3 d4 e5 f6</code></td><td><code>{b2, e5, f6, z9}</code></td><td>4</td><td><code>a1 b2 c3 d4</code></td><td><code>b2</code></td><td>1/4</td></tr>
+<tr><td><code>a1 b2 c3 d4</code></td><td><code>{a1, c3, x7, y8, z9}</code></td><td>4</td><td>all four</td><td><code>a1 c3</code></td><td>2/5</td></tr>
+</table></div>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+  <li>Dividing by <em>k</em> or by the length of the list. The bottom is always the size of the <strong>relevant set</strong>.</li>
+  <li>Counting a hit that sits after the cut. Rank 6 does not count for recall@5.</li>
+</ul>
+<p><strong>What recall cannot see:</strong></p>
+<ul>
+  <li><strong>Position inside the top k.</strong> A hit at rank 1 and a hit at rank 5 score the same.</li>
+  <li><strong>Wrong results.</strong> Four irrelevant books in the top 5 cost nothing.</li>
+</ul>
+<p><strong>The ceiling.</strong> If a question has more relevant ids than <em>k</em>, even a perfect retriever cannot reach 1.0. With 14 relevant ids and <em>k</em> = 5, the best possible score is 5/14 ≈ 0.36. So every question in the benchmark should have <strong>at most 5</strong> relevant ids.</p>
+
+<h3>4.3 Reciprocal rank and MRR</h3>
+<p><strong>The problem it solves.</strong> Two retrievers, relevant set <code>{b2}</code>:</p>
+<div class="tw"><table>
+<tr><th>Retriever</th><th>Where <code>b2</code> is</th><th>Recall@5</th></tr>
+<tr><td>P</td><td>rank 1</td><td>1</td></tr>
+<tr><td>Q</td><td>rank 5</td><td>1</td></tr>
+</table></div>
+<p>Recall calls them equal. They are not: with P the right case is the first thing read.</p>
+<p><strong>Reciprocal rank (RR)</strong> of one question: find the rank <em>r</em> of the <strong>first</strong> relevant id, and take 1/<em>r</em>.</p>
+<div class="tw"><table>
+<tr><th>First relevant id at rank</th><th>RR</th></tr>
+<tr><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>1/2</td></tr>
+<tr><td>3</td><td>1/3</td></tr>
+<tr><td>4</td><td>1/4</td></tr>
+<tr><td>not returned</td><td>0</td></tr>
+</table></div>
+<ul>
+  <li>Only the first hit counts. A second relevant id further down adds nothing.</li>
+  <li>The drop is steep at the top: rank 1 → 2 halves the score; rank 4 → 5 barely changes it.</li>
+</ul>
+<p><strong>MRR (mean reciprocal rank):</strong> the average of RR over all questions.</p>
+<div class="formula">MRR = <span class="frac"><span>1/r₁ + 1/r₂ + … + 1/r<sub>N</sub></span><span>N</span></span></div>
+<p>N is the number of questions. r<sub>i</sub> is the rank of the first relevant id for question <em>i</em>, and 1/r<sub>i</sub> is 0 when there is no hit.</p>
+<p><strong>Example:</strong> three questions with first hits at rank 1, rank 2 and never → (1 + 1/2 + 0) / 3 = 0.5.</p>
+<div class="rule"><p><strong>One thing the code does differently from recall.</strong> <code>reciprocal_rank</code> has no <em>k</em>: it reads the whole ranked list. If a retriever ever returns more than 5 ids, a first hit at rank 8 scores 1/8 for RR and 0 for recall@5. So give every retriever the same result budget (5), or the MRR numbers are not comparable.</p></div>
+
+<h3>4.4 When the two metrics disagree</h3>
+<p>Relevant set <code>{A, B}</code>:</p>
+<div class="tw"><table>
+<tr><th>Retriever</th><th>Ranked list</th><th>Recall@5</th><th>RR</th></tr>
+<tr><td>P</td><td><code>A x x x x</code></td><td>1/2</td><td>1</td></tr>
+<tr><td>Q</td><td><code>x x x A B</code></td><td>1</td><td>1/4</td></tr>
+</table></div>
+<p>Neither is wrong. They answer different questions:</p>
+<div class="tw"><table>
+<tr><th>Metric</th><th>Question</th><th>Blind to</th></tr>
+<tr><td>Recall@k</td><td>How much of what should come back is in the top k?</td><td>Position</td></tr>
+<tr><td>RR / MRR</td><td>How soon does the first correct case appear?</td><td>Everything after the first hit</td></tr>
+</table></div>
+<p><strong>Comparing two retrievers:</strong> both up means better, both down means worse, one up and one down is a trade-off.</p>
+<p>In a trade-off, how the results are used decides. <strong>In this tool all top 5 cases go into one prompt and all are read.</strong> A missing case hurts more than a low-ranked one, so:</p>
+<div class="rule"><p><strong>Recall@5 is the main number. MRR is the tie-breaker.</strong></p></div>
+<p>A search page where people only click the first link would decide the other way.</p>
+<p><strong>Reading a change:</strong> if recall stays the same on every question and MRR rises, the change moved relevant cases that were already in the top 5 higher up.</p>
+
+<h3>4.5 Edge cases</h3>
+<div class="tw"><table>
+<tr><th>Situation</th><th>Example</th><th>Recall</th><th>RR</th><th>In the mean?</th></tr>
+<tr><td>Retriever returns nothing</td><td>ranked <code>[]</code>, relevant <code>{a1, b2}</code></td><td>0</td><td>0</td><td>yes: a real failure</td></tr>
+<tr><td>Nothing is relevant</td><td>relevant <code>set()</code></td><td>0/0, undefined</td><td>undefined</td><td><strong>no</strong>: returned as <code>None</code> and skipped</td></tr>
+</table></div>
+<p>Why skip, instead of scoring 0 or 1:</p>
+<ul>
+  <li>Scoring 0 punishes the retriever for not finding something that does not exist.</li>
+  <li>Scoring 1 gives free points to every retriever, including a useless one.</li>
+  <li>Skipping keeps the average about questions that had something to find.</li>
+</ul>
+<p>This is a design choice. Other tools may score such questions differently; check this before comparing numbers with anyone.</p>
+<p>The questions still stay in the benchmark. They test whether the system can say "nothing relevant", which these two metrics cannot express.</p>
+<div class="tw"><table>
+<tr><th>Question</th><th>Recall@5</th></tr>
+<tr><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0</td></tr>
+<tr><td>3 (nothing relevant)</td><td>None</td></tr>
+<tr><td>4 (retriever returned nothing)</td><td>0</td></tr>
+</table></div>
+<p>Mean = (1 + 0 + 0) / 3 = 1/3. Question 3 is skipped; question 4 counts.</p>
+
+<h2 id="why-first">5. Why the exam is written before any retriever exists</h2>
+
+<h3>The trap</h3>
+<p>The easy way to build answer keys: run the retriever, look at its results, tick the good ones. Using the salt example:</p>
+<div class="tw"><table>
+<tr><th></th><th>Boris (ticks the retriever's results)</th><th>Anna (searches the corpus by hand)</th></tr>
+<tr><td>Relevant set</td><td><code>{c02}</code>: he never saw <code>c15</code></td><td><code>{c02, c15}</code></td></tr>
+<tr><td>Recall@5</td><td>1/1 = <strong>1.0</strong></td><td>1/2 = <strong>0.5</strong></td></tr>
+</table></div>
+<p>Boris's answer key only contains what the retriever already found, so the retriever always scores 1.0. <strong>A retriever cannot be marked down for missing something it was the one to show you.</strong> His number says nothing. Anna's is lower and honest: the gap between 0.5 and 1.0 is the missed case.</p>
+<p>Note: a larger hand-built set makes recall <strong>lower</strong>, not higher, because the set is the bottom of the fraction.</p>
+
+<h3>Two further consequences</h3>
+<ol>
+  <li><strong>The bias outlives the first retriever.</strong> If later a better retriever finds <code>c15</code>, Boris's key says <code>c15</code> is wrong. The better system gets no credit.</li>
+  <li><strong>Search method leaks too.</strong> If you build every answer key by searching only with the words of each query, the key contains only cases that share words with the query. A keyword retriever will look great; a retriever that matches by meaning gets no credit for cases that share no words. So search in several ways: Russian and English, related words, and by <code>note_type</code>.</li>
+</ol>
+
+<h3>Fixing mistakes later</h3>
+<p>If a retriever shows you a case that clearly belongs in a set and you overlooked it:</p>
+<ul>
+  <li><span class="yes">Do</span> add it, then <strong>search the corpus by hand again</strong> for that question, in case others were missed.</li>
+  <li><span class="no">Do not</span> go through a retriever's results to harvest more additions. That turns the key into a copy of that retriever.</li>
+</ul>
+<div class="rule"><p><strong>Rule.</strong> A retriever may alert you that a key is incomplete. The source of every relevant id is always your own search.</p></div>
+
+<h2 id="questions">6. Writing the questions</h2>
+
+<h3>6.1 What "relevant" means here</h3>
+<p>Nobody knows the books themselves. The editor decided from the descriptions, and the tool will see only descriptions and notes. So:</p>
+<div class="rule"><p><strong>A past case is relevant when it is the same kind of book, judged by its description, AND its note records a reason.</strong></p></div>
+<div class="tw"><table>
+<tr><th>Case</th><th>Same kind?</th><th>Reason recorded?</th><th>Relevant?</th></tr>
+<tr><td>Same kind of book, rejected: "travel narratives without a strong voice don't sell for us"</td><td>yes</td><td>yes</td><td class="yes">yes</td></tr>
+<tr><td>Same kind, rejected: "liked it, rights not available"</td><td>yes</td><td>yes</td><td><span class="yes">yes</span>: the status says rejected, the note says wanted</td></tr>
+<tr><td>Same kind, rejected, note empty</td><td>yes</td><td>no</td><td><span class="no">no</span>: a bare refusal</td></tr>
+<tr><td>Same topic, a textbook instead of a practical guide</td><td>no</td><td>yes</td><td><span class="no">no</span>: different treatment</td></tr>
+</table></div>
+<p><strong>Why a bare refusal is not a precedent.</strong> With 91% rejections, a rejection is the normal outcome, for many reasons: taste, rights, price, timing, poor manuscript. With no note you cannot tell which. Showing it to the editor invites the false conclusion "we don't take such books". And since almost every new book has a bare refusal somewhere nearby, this false signal would appear almost every time.</p>
+<p><strong>The status does not decide relevance.</strong> The kind of book and the note decide it.</p>
+
+<h3>6.2 The record</h3>
+<p>One JSON object per line in <code>data/benchmark/questions.jsonl</code>:</p>
+<pre><code>{"id": "q001", "query": "Короткое эссе о ...", "relevant_ids": ["candidate-...", "candidate-..."], "kind": "plain"}</code></pre>
+<div class="tw"><table>
+<tr><th>Field</th><th>Content</th><th>Used by</th></tr>
+<tr><td><code>id</code></td><td>Name of the question</td><td>You, to talk about it</td></tr>
+<tr><td><code>query</code></td><td>Text given to the retriever</td><td>The retriever</td></tr>
+<tr><td><code>relevant_ids</code></td><td>The correct <code>candidate_id</code>s, at most 5; <code>[]</code> if none</td><td>The metrics</td></tr>
+<tr><td><code>kind</code></td><td>Which difficulty it tests</td><td>You, to see results per group</td></tr>
+</table></div>
+<ul>
+  <li>JSON has no sets, so <code>relevant_ids</code> is a list on disk and becomes a set when loaded.</li>
+  <li>Ids are copied from the corpus, never typed.</li>
+  <li>Queries are in <strong>Russian</strong>, like the real descriptions, except <code>cross_language</code> questions.</li>
+  <li>Two shapes of query: a new book (title + description) or a plain question about the history ("did we ever turn down a book because the rights were gone?").</li>
+</ul>
+
+<h3>6.3 The kinds</h3>
+<div class="tw"><table>
+<tr><th>Kind</th><th>What it tests</th><th>How to make one</th></tr>
+<tr><td><code>plain</code></td><td>Ordinary case with clear precedents</td><td>The five moves below</td></tr>
+<tr><td><code>different_treatment</code></td><td>Same topic, different kind of book. A trap: looks relevant, isn't.</td><td>Pick a topic with e.g. a history and a manual. Query as one kind; the other stays out of the set.</td></tr>
+<tr><td><code>bare_refusal</code></td><td>A similar book refused without a reason. A trap.</td><td>Topic with a bare refusal nearby; it stays out of the set.</td></tr>
+<tr><td><code>rights_unavailable</code></td><td>Status "rejected", but the editor wanted the book. Hidden: easy to overlook.</td><td>Seeds from <code>--type rights_availability</code> where the editor liked the book.</td></tr>
+<tr><td><code>cross_language</code></td><td>English query, Russian cases. Hidden: no shared words.</td><td>Write the query in English.</td></tr>
+<tr><td><code>no_precedent</code></td><td>Nothing fits. Right answer: nothing.</td><td>Imagine a distant book, search several ways, confirm nothing. <code>relevant_ids: []</code>.</td></tr>
+<tr><td><code>obsolete_rule</code></td><td>The precedent was decided by a rule that no longer holds.</td><td>Needs such a rule visible in notes. If none can be found, decide whether to drop the kind.</td></tr>
+</table></div>
+<p>Target: at least 3 of each hard kind (18), the rest <code>plain</code>, about 40 in total.</p>
+<p><strong>Why hard cases on purpose:</strong> if every question is easy, every retriever scores near 1.0 and the exam cannot tell them apart. An exam is only useful where candidates can fail.</p>
+
+<h3>6.4 The five moves</h3>
+<p>The example uses an invented topic. The counts (14 candidates, 4 kept) are the ones from the real q001.</p>
+<ol>
+  <li><strong>Seed.</strong> Pick a past case whose note gives a clear reason.<br><em>Example: an essay on the history of the salt trade, rejected with a note that names the reason.</em></li>
+  <li><strong>Query.</strong> Describe an imagined new book of the same kind, in your own words, not copying the seed's phrases. Copied phrases would only test whether a retriever can match copied words.</li>
+  <li><strong>Candidates.</strong> Search several ways: stems in Russian and English, related words.<br><em>Example: <code>сол</code>, <code>торгов</code>, <code>salt</code>, <code>trade</code> → 14 candidates.</em></li>
+  <li><strong>Filter.</strong> For each candidate: reason in the note? Same kind of book? Stop at the first "no".<br><em>Example: 14 → 4. Kept: the seed and three close relatives. Dropped: memoirs, natural science, regional history, a note with no verdict.</em><br>If too many pass, make the "kind of book" narrower; do not pick at random.</li>
+  <li><strong>Record.</strong> Write the line. Check that <code>git status --short data/</code> prints nothing.</li>
+</ol>
+
+<h2 id="code">7. The code</h2>
+
+<h3>Files</h3>
+<div class="tw"><table>
+<tr><th>File</th><th>What it does</th><th>In Git?</th></tr>
+<tr><td><code>src/editorial_memory/metrics.py</code></td><td>The marking rules</td><td>yes</td></tr>
+<tr><td><code>src/editorial_memory/benchmark.py</code></td><td>Reads a questions file</td><td>yes</td></tr>
+<tr><td><code>tests/test_metrics.py</code></td><td>10 tests of the marking rules</td><td>yes</td></tr>
+<tr><td><code>tests/test_benchmark.py</code></td><td>3 tests of the reader and the fixture</td><td>yes</td></tr>
+<tr><td><code>tests/fixtures/questions.jsonl</code></td><td>5 invented questions about the 10 invented fixture books</td><td>yes</td></tr>
+<tr><td><code>scripts/find_cases.py</code></td><td>Lookup aid for labelling</td><td>yes</td></tr>
+<tr><td><code>data/benchmark/questions.jsonl</code></td><td>The real exam</td><td class="no">no</td></tr>
+</table></div>
+
+<h3><code>metrics.py</code></h3>
+<pre><code>def recall_at_k(ranked: list[str], relevant: set[str], k: int) -> float | None:
+    if not relevant:
+        return None                               # nothing to find: no score
+    top_k = ranked[:k]                            # 1. cut
+    found = relevant.intersection(top_k)          # 2. in both
+    return len(found) / len(relevant)             # 3. divide by the set size
+
+
+def reciprocal_rank(ranked: list[str], relevant: set[str]) -> float | None:
+    if not relevant:
+        return None
+    for position, candidate_id in enumerate(ranked, start=1):   # ranks from 1
+        if candidate_id in relevant:
+            return 1 / position                   # stop at the first hit
+    return 0.0                                    # no hit at all
+
+
+def mean_score(scores: list[float | None]) -> float | None:
+    scored = [score for score in scores if score is not None]
+    if not scored:
+        return None
+    return sum(scored) / len(scored)</code></pre>
+<p>Points worth remembering:</p>
+<ul>
+  <li>The <code>None</code> check comes first in both metrics; without it, recall would divide by zero.</li>
+  <li>An empty ranked list needs no special code: the formulas give 0 by themselves.</li>
+  <li><code>if score is not None</code>, never <code>if score</code>. In Python <code>0.0</code> counts as false, so <code>if score</code> would throw away every total failure and make the mean look better. Example: <code>[1.0, 0.0, None, 0.0]</code> gives 1/3 correctly, but 1.0 with the bug.</li>
+</ul>
+<p>How the pieces combine (not saved anywhere yet; this is what Stage 3 will do):</p>
+<pre><code>mean_recall = mean_score([recall_at_k(ranked, q.relevant_ids, 5) for q, ranked in runs])
+mrr         = mean_score([reciprocal_rank(ranked, q.relevant_ids) for q, ranked in runs])</code></pre>
+
+<h3><code>benchmark.py</code></h3>
+<pre><code>@dataclass
+class Question:
+    id: str
+    query: str
+    relevant_ids: set[str]
+    kind: str
+
+
+def load_questions(path: Path) -> list[Question]:
+    ...  # one Question per non-blank line; list → set for relevant_ids</code></pre>
+<ul>
+  <li><code>record["relevant_ids"]</code> with square brackets stops with an error if the field is missing. The softer <code>record.get("relevant_ids", [])</code> would silently turn a forgotten field into "nothing is relevant", and the question would vanish from both means without warning.</li>
+  <li>Blank lines are skipped.</li>
+</ul>
+
+<h3>The tests</h3>
+<p>Each test name states one rule; its body is one example computed on paper first.</p>
+<p>The most useful one is <code>test_every_relevant_id_exists_in_the_corpus</code>. A mistyped id belongs to no book, so no retriever can ever return it. A question with one good id and one mistyped id has a ceiling of 0.5 for every retriever, and nothing in the numbers would show why. The test catches it.</p>
+<pre><code>uv run pytest</code></pre>
+
+<h3><code>find_cases.py</code></h3>
+<pre><code>uv run python scripts/find_cases.py климат                 # word-start match in title, description, note
+uv run python scripts/find_cases.py --type rights_availability
+uv run python scripts/find_cases.py истори --type taste_reason</code></pre>
+<ul>
+  <li>Matches at the start of words, so stems work: <code>истори</code> finds "история", "исторический".</li>
+  <li>Only a lookup aid. It finds candidates; you decide.</li>
+  <li>The <code>CORPUS</code> path must point to the dated folder under <code>data/decision-corpus/</code>.</li>
+  <li>Most notes with a reason have <code>note_type</code> <code>unknown</code>, so word searches find more seeds than <code>--type taste_reason</code>.</li>
+</ul>
+
+<h2 id="status">8. Where Stage 2 stands</h2>
+<div class="tw"><table>
+<tr><th>"Done when" item</th><th>Status</th></tr>
+<tr><td>About 40 real questions exist locally</td><td>1 of ~40 (<code>q001</code>)</td></tr>
+<tr><td>…and in a LangSmith dataset</td><td>not started</td></tr>
+<tr><td>Each hard case has at least three questions</td><td>not started</td></tr>
+<tr><td>The metric functions have tests that pass</td><td class="yes">done</td></tr>
+<tr><td>Nothing from <code>data/</code> is in Git</td><td>check with <code>git status --short data/</code></td></tr>
+</table></div>
+<p>Next session: what a LangSmith dataset, example, split and version are, and the three ways to add an example. Then the code that uploads <code>questions.jsonl</code>.</p>
+<p>The Anki cards for Stage 2 come when the stage closes.</p>
+
+<h2 id="oneliners">9. One-line summaries</h2>
+<ul class="oneliners">
+  <li><strong>Ranked list:</strong> what the system claims, best first.</li>
+  <li><strong>Relevant set:</strong> what a person decided, written without looking at the system.</li>
+  <li><strong>Correct result:</strong> in both.</li>
+  <li><strong>Recall@k:</strong> found in the top k, out of what should be found.</li>
+  <li><strong>Reciprocal rank:</strong> one over the position of the first correct result.</li>
+  <li><strong>MRR:</strong> reciprocal rank averaged over all questions.</li>
+  <li><strong>In this tool:</strong> recall@5 first, MRR as tie-breaker, because all five results are read.</li>
+  <li><strong>Nothing found:</strong> zero. <strong>Nothing to find:</strong> no score at all.</li>
+  <li><strong>Why the exam comes first:</strong> a key built from a system's output can never show that system's misses.</li>
+  <li><strong>Relevant precedent:</strong> same kind of book, and a recorded reason.</li>
+</ul>
+
+<h2 id="selfcheck">10. Check yourself</h2>
+<p>Answer out loud first, then open the answer. These are the stage's "be able to explain" questions plus a few sums.</p>
+<details><summary>Ranked <code>x1 a1 x2 b2 x3 c3</code>, relevant <code>{a1, b2, c3, d4}</code>. Recall@5 and RR?</summary><p>Top 5 holds <code>a1</code> and <code>b2</code>, so recall@5 = 2/4 = 0.5. The first hit is at rank 2, so RR = 1/2.</p></details>
+<details><summary>Scores for four questions are <code>[0.5, None, 0.0, 1.0]</code>. What is the mean?</summary><p>(0.5 + 0 + 1) / 3 = 0.5. The <code>None</code> is skipped; the 0.0 counts.</p></details>
+<details><summary>Why is the benchmark written before any retriever exists?</summary><p>A key built from a retriever's output contains only what that retriever found, so it can never show its misses, and it marks a better retriever's new finds as wrong.</p></details>
+<details><summary>Give a case where recall@5 and RR disagree.</summary><p>Relevant <code>{A, B}</code>. <code>A x x x x</code> has recall 1/2 and RR 1. <code>x x x A B</code> has recall 1 and RR 1/4.</p></details>
+<details><summary>Which number leads in this tool, and why?</summary><p>Recall@5, because all five cases go into one prompt and are all read. A missing case hurts more than a low-ranked one. MRR breaks ties.</p></details>
+<details><summary>How is a question with no relevant book scored?</summary><p>Both metrics return <code>None</code> and the mean skips it. Scoring 0 would punish every retriever; scoring 1 would reward every retriever. The question stays in the benchmark for the later "say nothing relevant" check.</p></details>
+<details><summary>Why is a rejection with an empty note not a precedent?</summary><p>91% of decisions are rejections, for many reasons. Without a note nobody can tell which reason applied, and nearly every new book has such a case nearby, so it would send a false "we don't take these" signal almost every time.</p></details>
+<details><summary>Why may one question have at most 5 relevant ids?</summary><p>With more than <em>k</em> relevant ids even a perfect retriever cannot reach 1.0. With 14 relevant and k = 5 the ceiling is 5/14.</p></details>
+<details><summary>Why <code>if score is not None</code> and not <code>if score</code>?</summary><p><code>0.0</code> is falsy in Python, so <code>if score</code> would drop every total failure and inflate the mean.</p></details>
+<details><summary>A retriever shows you a relevant case your key missed. What do you do?</summary><p>Add it, then search the corpus by hand again for that question. Do not harvest more ids from the retriever's results.</p></details>
+
+<footer>Source: learning sessions on <a href="https://github.com/chillyweather/editorial-memory">editorial-memory</a>, stage 2 (issue #4). Corrected on review: stage table put in numeric order, a note on reciprocal rank having no cut-off, and the worked example in 6.4 swapped for an invented topic.</footer>
+</main>
+</body>
+</html>
